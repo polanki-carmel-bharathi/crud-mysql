@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Employee CRUD App</title>
+<style>
+body{font-family:Arial;background:#f4f4f4;margin:40px}
+.container{max-width:900px;margin:auto;background:#fff;padding:20px;border-radius:10px}
+input{padding:10px;margin:5px;width:30%}
+button{padding:10px 15px;background:#007bff;color:#fff;border:none}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{padding:10px;border:1px solid #ddd;text-align:left}
+a{text-decoration:none;margin-right:10px}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Employee CRUD Operations</h2>
+<form th:action="@{/save}" th:object="${employee}" method="post">
+<input type="hidden" th:field="*{id}">
+<input type="text" th:field="*{name}" placeholder="Name" required>
+<input type="email" th:field="*{email}" placeholder="Email" required>
+<input type="text" th:field="*{department}" placeholder="Department" required>
+<button type="submit">Save</button>
+</form>
+<table>
+<thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Actions</th></tr></thead>
+<tbody>
+<tr th:each="e : ${employees}">
+<td th:text="${e.id}"></td>
+<td th:text="${e.name}"></td>
+<td th:text="${e.email}"></td>
+<td th:text="${e.department}"></td>
+<td>
+<a th:href="@{'/edit/' + ${e.id}}">Edit</a>
+<a th:href="@{'/delete/' + ${e.id}}">Delete</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>
